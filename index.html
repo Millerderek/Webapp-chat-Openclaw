@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="OpenClaw voice-enabled web chat UI powered by Gemini and ElevenLabs." />
+    <title>OpenClaw Voice Chat</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="settings-panel">
+        <h1>OpenClaw Voice Chat</h1>
+        <p class="subtitle">Talk with your OpenClaw bot using Gemini + ElevenLabs.</p>
+
+        <label>
+          Chat provider
+          <select id="chatProvider">
+            <option value="gemini">Gemini</option>
+          </select>
+        </label>
+
+        <label>
+          Gemini API key
+          <input id="geminiApiKey" type="password" placeholder="AIza..." />
+        </label>
+
+        <label>
+          Gemini model
+          <input id="geminiModel" value="gemini-1.5-flash" />
+        </label>
+
+        <hr />
+
+        <label>
+          ElevenLabs API key (TTS/STT)
+          <input id="elevenApiKey" type="password" placeholder="sk_..." />
+        </label>
+
+        <label>
+          ElevenLabs voice ID (TTS)
+          <input id="elevenVoiceId" value="EXAVITQu4vr4xnSDxMaL" />
+        </label>
+
+        <label>
+          ElevenLabs STT model
+          <input id="elevenSttModel" value="scribe_v1" />
+        </label>
+
+        <label class="checkbox-row">
+          <input id="autoSpeak" type="checkbox" />
+          Auto speak assistant replies
+        </label>
+
+        <button id="clearChat" class="secondary">Clear conversation</button>
+      </aside>
+
+      <section class="chat-panel">
+        <div id="messages" class="messages" aria-live="polite"></div>
+
+        <form id="composer" class="composer">
+          <textarea id="messageInput" rows="2" placeholder="Ask OpenClaw anything..."></textarea>
+          <div class="actions">
+            <button type="button" id="micButton" class="secondary">🎤 Voice input</button>
+            <button type="submit" id="sendButton">Send</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <template id="messageTemplate">
+      <article class="message">
+        <header>
+          <strong class="role"></strong>
+          <button type="button" class="speak secondary">🔊 Speak</button>
+        </header>
+        <p class="content"></p>
+      </article>
+    </template>
+
+    <script src="src/app.js" type="module"></script>
+  </body>
+</html>
