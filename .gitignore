@@ -1,0 +1,16 @@
+# OS/editor
+.DS_Store
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Env files (if users later add backend/proxy config)
+.env
+.env.*
+
+# Node artifacts
+node_modules/
+dist/
+coverage/
